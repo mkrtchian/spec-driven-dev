@@ -26,6 +26,8 @@ Done when: [the observable criterion that says it is finished]
 Expected files: [the files you expect to touch]
 ```
 
+Write it in the language of the project's commit messages (check `git log`), not the language of the conversation: §4 copies it verbatim into the commit body.
+
 Display:
 ```
 --- Intent ---

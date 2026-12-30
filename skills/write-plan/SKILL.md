@@ -43,6 +43,8 @@ Write the plan to `plans/YYYY-MM-DD_slug.md` where:
 
 Create the `plans/` directory if it doesn't exist.
 
+Write the plan and its slug in the language the repository uses (existing plans, docs, commit messages), not the language of the conversation.
+
 The plan should cover:
 
 - **Context**: What problem this solves, why this approach
