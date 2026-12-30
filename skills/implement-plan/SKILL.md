@@ -1,8 +1,7 @@
 ---
 name: implement-plan
-description: "Execute a reviewed implementation plan step by step with verification and standards review"
+description: "Execute a reviewed implementation plan step by step with verification and standards review. Use only when asked for by name."
 argument-hint: "<path-to-plan.md>"
-disable-model-invocation: true
 ---
 
 ## Objective
@@ -12,6 +11,10 @@ Execute a reviewed plan through its implementation steps. Each step gets a dedic
 ## Context
 
 The plan to implement is given as `$ARGUMENTS`. It may be a direct path, a natural-language reference (e.g. "the plan we just wrote"), or empty.
+
+## Who answers
+
+The developer, also called the user below, is the human. Another agent can request this run, and can answer a question with a fact or with what the developer already decided. New decisions, and any choice to fix, skip or proceed, are the developer's. In the final summary, list each answer or developer decision that came from another agent. If the developer cannot answer (you are a sub-agent, or the session is non-interactive), end the run at the question and return it with the state of the tree and the passes that did not run. If you cannot spawn sub-agents, say so and stop before starting: the passes need their isolation.
 
 ## 0. Validate and resolve the plan path
 

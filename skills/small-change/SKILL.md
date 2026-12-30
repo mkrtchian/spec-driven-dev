@@ -1,8 +1,7 @@
 ---
 name: small-change
-description: "Make a small change in the main session, then review it through isolated fact, standards and final passes"
+description: "Make a small change in the current session, then review it through isolated fact, standards and final passes. Use only when asked for by name."
 argument-hint: "<description of the change>"
-disable-model-invocation: true
 ---
 
 ## Objective
@@ -12,6 +11,10 @@ Make a change that does not need a reviewed plan. The main session writes the co
 ## Context
 
 The change is described by `$ARGUMENTS` and by the conversation so far. If both are empty, ask the developer what to change and do nothing else.
+
+## Who answers
+
+The developer, also called the user below, is the human. Another agent can request this run, and can answer a question with a fact or with what the developer already decided. New decisions, and any choice to fix, skip or proceed, are the developer's. In the final summary, list each answer or developer decision that came from another agent. If the developer cannot answer (you are a sub-agent, or the session is non-interactive), end the run at the question and return it with the state of the tree and the passes that did not run. If you cannot spawn sub-agents, say so and stop before starting: the passes need their isolation.
 
 ## 0. Intent
 

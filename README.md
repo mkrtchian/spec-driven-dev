@@ -37,6 +37,8 @@ A structured workflow for AI-assisted development: from discussion to reviewed, 
 /small-change Add a --dry-run flag to the export command
 ```
 
+Claude can also start these skills when you, your `CLAUDE.md` or another agent ask for one by name. New decisions still come to you: see [runs started by an agent](docs/workflow.md#runs-started-by-an-agent).
+
 ## The problem
 
 AI coding assistants hit two walls on non-trivial changes:

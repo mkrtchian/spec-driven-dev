@@ -94,6 +94,10 @@ The plugin sets no size threshold. If a `CLAUDE.md` at the root or in a director
 - **The fact check or the standards enforcer returns issues it can't resolve**: you choose how to proceed, as in `/implement-plan`. If you stop, the summary says which passes did not run.
 - **The fact check confirms a value wrong, with one right answer, but can't correct it in place**: `/small-change` has no relay. The value stays in the code, and the summary shows it first, with the true value and its source. A correction that needs a decision goes with the other judgment items.
 
+## Runs started by an agent
+
+Claude can start the three skills itself when you, your `CLAUDE.md` or another agent ask for one by name, never because it judges that a change qualifies. The agent that asked for the run can answer a question with a fact or with what you already decided, but new decisions, and any choice to fix, skip or proceed, stay yours. The summary lists what it answered or reported as your decision. Where you can't answer (a sub-agent, or a non-interactive session), the run ends at the question and returns it, along with the passes that did not run. `/write-plan` never starts the implementation, so you still review the plan in between.
+
 ## Why isolated context?
 
 See [design-decisions.md](design-decisions.md) for the rationale behind isolated contexts, sequential execution, external fact checking, and plans in git, with the sources that back each choice.

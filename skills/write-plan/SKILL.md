@@ -1,8 +1,7 @@
 ---
 name: write-plan
-description: "Discuss a feature, draft an implementation plan, and review it through isolated passes"
+description: "Discuss a feature, draft an implementation plan, and review it through isolated passes. Use only when asked for by name."
 argument-hint: "<optional-path-to-requirements-or-spec>"
-disable-model-invocation: true
 ---
 
 ## Objective
@@ -10,6 +9,10 @@ disable-model-invocation: true
 Guide the user from an idea or spec to a reviewed, step-by-step implementation plan ready for `/implement-plan`.
 
 The process has two modes: interactive discussion (you talk to the user), and isolated review passes (fresh sub-agents each handle one concern).
+
+## Who answers
+
+The developer, also called the user below, is the human. Another agent can request this run, and can answer a question with a fact or with what the developer already decided. New decisions, and any choice to fix, skip or proceed, are the developer's. In the final summary, list each answer or developer decision that came from another agent. If the developer cannot answer (you are a sub-agent, or the session is non-interactive), end the run at the question and return it with the state of the tree and the passes that did not run. If you cannot spawn sub-agents, say so and stop before starting: the passes need their isolation.
 
 ## Phase 1: Discussion (interactive)
 
@@ -30,7 +33,7 @@ Ask questions to narrow the scope. Focus on:
 - **Boundaries**: What should NOT change? What's out of scope?
 - **Testing**: What scenarios need test coverage?
 
-Keep asking until you have enough to write a precise plan. The user signals readiness by saying something like "OK", "let's go", "write it", "that's enough", etc.
+Keep asking until you have enough to write a precise plan. The user signals readiness by saying something like "OK", "let's go", "write it", "that's enough", etc. Another agent can signal it only when no question is left open for the developer.
 
 ## Phase 2: Draft the plan
 
@@ -170,3 +173,4 @@ Then:
 2. **Propose committing the plan (never do it automatically)**: ask the user whether to commit the plan now, so it exists in git before `/implement-plan`.
    - On **yes**: discover the project's commit convention using the same priority order the committing agents use (see `agents/sdd-standards-enforcer.md`, "Discover commit conventions"): CLAUDE.md rules first, then a `/commit` skill or command, then commitlint/commitizen config. Stage ONLY the plan file (never `git add -A` or `git add .`) and commit following that convention, and never use `git commit --no-verify`: pre-commit hooks must run. If nothing more specific is discovered, fall back to `docs(plans): add <slug>`.
    - On **no**: leave the plan uncommitted. `/implement-plan` still works on the uncommitted file.
+3. **Stop here**: the run ends with the plan, even when the request also asked for `/implement-plan`. The developer reviews the plan first, and the implementation starts from a fresh context.
